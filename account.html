@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mixing Bowl - Account</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+<link rel="shortcut icon" href="favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="favicon/site.webmanifest" />
+</head>
+<body>
+
+<div class="site-container">
+
+<header class="site-header">
+    <!-- Desktop header -->
+    <div class="header-top">
+        <a href="index.html" class="logo">
+            <div class="logo-img-placeholder">
+                <img src="images/logo-MixingBowl.png" alt="The Mixing Bowl"> 
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="profile.html">PROFILE</a>
+            <a href="liked.html">LIKED RECIPES</a>
+            <a href="messages.html">MESSAGES</a>
+            <a href="new-recipe.html" class="new-recipe">+ NEW RECIPE</a>
+        </nav>
+
+    <!-- Search bar-->
+    <div class="search-bar-row">
+        <button class="mobile-filter-btn" onclick="toggleFilterPanel()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
+        </button>
+        <div class="search-bar">
+            <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="search" id="searchInput" placeholder="" onkeydown="if(event.key==='Enter') doSearch()">
+        </div>
+    </div>
+    
+        <!-- Login/account area filled in by renderAuthUI() in js/script.js -->
+        <div class="header-right" id="headerRight"></div>
+
+        <!-- Mobile-only buttons in header row -->
+        <button class="mobile-new-recipe" onclick="window.location.href='new-recipe.html'">+</button>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()">&#9776;</button>
+    </div>
+
+
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu-backdrop" id="mobileBackdrop" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu-overlay" id="mobileMenu">
+    <button class="close-btn" onclick="toggleMobileMenu()">&times;</button>
+    <a href="profile.html" class="mobile-nav-primary">PROFILE</a>
+    <a href="liked.html" class="mobile-nav-primary">LIKED RECIPES</a>
+    <a href="messages.html" class="mobile-nav-primary">MESSAGES</a>
+    <!-- Account / login area filled in by renderAuthUI() in js/script.js -->
+    <div id="mobileAccountSection"></div>
+</div>
+
+    <!-- Mobile filter -->
+    <div class="mobile-filter-panel" id="mobileFilterPanel">
+        <div class="filter-header">
+            <button class="close-filter-btn" onclick="toggleFilterPanel()">&times;</button>
+            <button class="save-btn" onclick="toggleFilterPanel()">SAVE</button>
+        </div>
+        <h3>Contributions</h3>
+        <label><input type="checkbox"> Recently Posted</label>
+        <label><input type="checkbox"> Contributions</label>
+        <div class="toggle-row"><span>Least</span><button class="toggle-switch" onclick="this.classList.toggle('active')"></button><span>Most</span></div>
+        <label><input type="checkbox"> Versions</label>
+        <div class="toggle-row"><span>Least</span><button class="toggle-switch" onclick="this.classList.toggle('active')"></button><span>Most</span></div>
+        <label><input type="checkbox"> Finalized</label>
+        <div class="star-rating-filter" id="mobileStars">
+            <button class="star-btn filled" data-star="1" onclick="setStarFilter(1,'mobileStars')">&#9733;</button>
+            <button class="star-btn filled" data-star="2" onclick="setStarFilter(2,'mobileStars')">&#9733;</button>
+            <button class="star-btn filled" data-star="3" onclick="setStarFilter(3,'mobileStars')">&#9733;</button>
+            <button class="star-btn" data-star="4" onclick="setStarFilter(4,'mobileStars')">&#9733;</button>
+            <button class="star-btn" data-star="5" onclick="setStarFilter(5,'mobileStars')">&#9733;</button>
+            <span class="rating-label">&amp; Up</span>
+        </div>
+        <h3>Dietary</h3>
+        <label><input type="checkbox"> Vegetarian</label>
+        <label><input type="checkbox"> Vegan</label>
+        <label><input type="checkbox"> Dairy Free</label>
+        <label><input type="checkbox"> Low Carb</label>
+        <label><input type="checkbox"> Low Calorie</label>
+        <label><input type="checkbox"> Low Fat</label>
+        <h3>Course</h3>
+        <label><input type="checkbox"> Breakfast</label>
+        <label><input type="checkbox"> Lunch</label>
+        <label><input type="checkbox"> Dinner</label>
+        <label><input type="checkbox"> Side Dishes</label>
+    </div>
+
+<div class="page-wrapper">
+    <div class="account-wrapper">
+        <nav class="account-sidebar">
+            <a href="account.html" data-tab="profile" class="active">Profile Settings</a>
+            <a href="account.html?tab=privacy" data-tab="privacy">Privacy &amp; Security</a>
+            <a href="account.html?tab=notifications" data-tab="notifications">Notifications</a>
+            <a href="account.html?tab=accessibility" data-tab="accessibility">Accessibility</a>
+            <a href="account.html?tab=management" data-tab="management">Account Management</a>
+            <a href="account.html?tab=preferences" data-tab="preferences">Preferences</a>
+        </nav>
+
+        <div class="account-main">
+            <h2>Profile Settings</h2>
+            <form onsubmit="event.preventDefault(); alert('Settings saved!'); return false;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" placeholder="First Name">
+                        <label style="margin-top:15px;">Last Name</label>
+                        <input type="text" name="last_name" placeholder="Last Name">
+                        <label style="margin-top:15px;">Username</label>
+                        <input type="text" name="username" placeholder="Used for Profile &amp; Comments">
+                        <label style="margin-top:15px;">Location</label>
+                        <input type="text" name="location">
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Photo</label>
+                        <div class="photo-upload"><span class="edit-icon">&#9998;</span></div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label>Banner Photo</label>
+                    <div class="photo-upload banner"><span class="edit-icon">&#9998;</span></div>
+                </div>
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label>Bio</label>
+                    <textarea name="bio" placeholder="250 Characters Max" maxlength="250"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    applyAccountActiveTab();
+});
+</script>
+
+<!-- Recipe Modal -->
+<div class="modal-backdrop" id="recipeModal" onclick="if(event.target===this) closeRecipeModal()">
+    <div class="recipe-modal">
+        <div class="modal-top-bar">
+            <div style="position:relative; display:inline-block;">
+                <button class="version-btn" onclick="toggleDropdown('versionDropdown')">V.1 &#9662;</button>
+                <div class="version-dropdown" id="versionDropdown">
+                    <a href="#" onclick="selectVersion('V.2'); return false;">V.2</a>
+                    <a href="#" onclick="selectVersion('V.1'); return false;">V.1</a>
+                    <a href="#" style="font-size:16px; text-align:center;">+</a>
+                </div>
+            </div>
+            <div class="modal-title-area">
+                <h2 id="modalRecipeTitle">Veggie Meatloaf</h2>
+                <div class="recipe-author">Recipe Author: <span id="modalRecipeAuthor">Seline Serra</span></div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-print-btn" onclick="window.print()">Print</button>
+                <button class="modal-share-btn" onclick="alert('Share link copied!')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+    </button>
+                <button class="modal-heart-btn" id="modalHeart" onclick="toggleHeart(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="modal-close-btn" onclick="closeRecipeModal()">&times;</button>
+            </div>
+            
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-left">
+                <div class="modal-recipe-image">
+                    <img src="images/carrot-and-pepper-loaf.webp" alt="lean meatloaf">
+                </div>
+
+                <h3>Instructions</h3>
+                <ol class="instructions-list">
+                    <li>
+                        <span class="step-number">1.</span>
+                        <span class="step-text">Preheat oven to 350&deg;F (175&deg;C). Line a baking sheet with parchment or lightly grease a loaf pan.</span>
+                        <button class="comment-bubble" onclick="event.stopPropagation(); toggleBubblePopup(this)">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#D3EDFF" stroke="#000" stroke-width="1.5"/></svg>
+                        </button>
+                    </li>
+                    <li><span class="step-number">2.</span><span class="step-text">Saut&eacute; aromatics (recommended for meatloaf).</span></li>
+                    <li><span class="step-number">3.</span><span class="step-text">Cook onion in a small skillet over medium heat 4-5 minutes until softened.</span></li>
+                    <li><span class="step-number">4.</span><span class="step-text">Add garlic for the final 30 seconds. Cool slightly.</span></li>
+                    <li>
+                        <span class="step-number">5.</span>
+                        <span class="step-text">In a large bowl, whisk eggs, milk, ketchup, worcestershire, and seasonings.</span>
+                        <button class="comment-bubble" onclick="event.stopPropagation(); toggleBubblePopup(this)">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#D3EDFF" stroke="#000" stroke-width="1.5"/></svg>
+                        </button>
+                    </li>
+                    <li><span class="step-number">6.</span><span class="step-text">Add breadcrumbs and cooled onion mixture. Mix to hydrate crumbs.</span></li>
+                    <li><span class="step-number">7.</span><span class="step-text">Fold in ground meat gently. Do not overmix &mdash; this prevents toughness.</span></li>
+                    <li><span class="step-number">8.</span><span class="step-text">Shape into loaf (about 9x5 inches) on baking sheet for better browning, or press into loaf pan.</span></li>
+                    <li><span class="step-number">9.</span><span class="step-text">Apply a ketchup glaze to top.</span></li>
+                    <li><span class="step-number">10.</span><span class="step-text">Bake 50-60 minutes or until internal temperature reaches 160&deg;F (71&deg;C) for beef.</span></li>
+                </ol>
+            </div>
+
+            <div class="modal-right">
+                <h3>Ingredients</h3>
+                <ul class="ingredients-list">
+                    <li>
+                        <span>2 lbs 93-96% lean ground beef (or lean ground turkey)</span>
+                        <button class="comment-bubble" onclick="event.stopPropagation(); toggleBubblePopup(this)">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#D3EDFF" stroke="#000" stroke-width="1.5"/></svg>
+                        </button>
+                    </li>
+                    <li><span>1 cup finely diced onion, peppers, carrots</span></li>
+                    <li><span>2 cloves garlic, minced</span></li>
+                    <li>
+                        <span>1 cup whole-wheat breadcrumbs (or quick oats)</span>
+                        <button class="comment-bubble" onclick="event.stopPropagation(); toggleBubblePopup(this)">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#D3EDFF" stroke="#000" stroke-width="1.5"/></svg>
+                        </button>
+                    </li>
+                    <li><span>2 large eggs</span></li>
+                    <li><span>&#8531; cup low-fat milk (or unsweetened almond milk)</span></li>
+                    <li><span>&frac12; cup ketchup</span></li>
+                    <li><span>1 Tbsp worcestershire sauce</span></li>
+                    <li><span>1 tsp salt</span></li>
+                    <li><span>&frac12; tsp black pepper</span></li>
+                    <li><span>1 tsp dried thyme (or Italian seasoning)</span></li>
+                    <li><span>&frac12; tsp smoked paprika (optional)</span></li>
+                </ul>
+
+                <div class="creator-comments">
+                    <h4>Creator Comments</h4>
+                    <ul>
+                        <li>I would specifically like help with creating more tenderness given the lean meat.</li>
+                        <li>If anyone has suggestions to optional toppings or a topping recipe, please comment!</li>
+                        <li>Also, any suggestions for veggie additions are welcome!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>&copy; <span id="footerYear"></span> The Mixing Bowl. All rights reserved.</p>
+</footer>
+
+</div> <!-- Closes .site-container -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
